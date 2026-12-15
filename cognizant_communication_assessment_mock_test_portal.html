@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognizant Communication Assessment — Mock Test Portal</title>
+  <!-- Tailwind CSS via CDN (Free, zero-build setup) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom pulse animation for active voice wave */
+    @keyframes eqBar {
+      0%, 100% { height: 6px; }
+      50% { height: 24px; }
+    }
+    .eq-bar {
+      animation: eqBar 0.7s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.2s; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Navigation / Exam Header -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-lg tracking-tight shadow">
+          C
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">Cognizant Communication Assessment</h1>
+          <p class="text-xs text-slate-400">72 Questions • 4 Sections • AI-Style Mock Portal</p>
+        </div>
+      </div>
+
+      <!-- Active Timers (Visible during exam) -->
+      <div id="headerTimers" class="hidden flex items-center gap-3 sm:gap-5">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Section Timer</div>
+          <div id="sectionTimerDisplay" class="text-sm sm:text-base font-mono font-bold text-amber-400">16:00</div>
+        </div>
+        <div class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Total Time Left</div>
+          <div id="globalTimerDisplay" class="text-sm sm:text-base font-mono font-bold text-emerald-400">58:00</div>
+        </div>
+        <button onclick="openConfirmSubmit()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition shadow">
+          Submit Test
+        </button>
+      </div>
+
+      <!-- Source Code Button (Always accessible) -->
+      <button id="headerCodeBtn" onclick="openSourceModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl transition flex items-center gap-2">
+        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        <span>Source Code</span>
+      </button>
+    </div>
+
+    <!-- Section Progress Stepper (Visible during exam) -->
+    <div id="sectionStepper" class="hidden bg-slate-800/90 border-t border-slate-700/80">
+      <div class="max-w-6xl mx-auto px-4 py-2 grid grid-cols-4 gap-2 text-xs">
+        <div id="step-A" class="rounded-lg px-2.5 py-1.5 font-semibold bg-blue-600 text-white truncate">
+          Sec A: Read &amp; Repeat (23)
+        </div>
+        <div id="step-B" class="rounded-lg px-2.5 py-1.5 font-medium bg-slate-700/60 text-slate-300 truncate">
+          Sec B: Extempore (3)
+        </div>
+        <div id="step-C" class="rounded-lg px-2.5 py-1.5 font-medium bg-slate-700/60 text-slate-300 truncate">
+          Sec C: Grammar (34)
+        </div>
+        <div id="step-D" class="rounded-lg px-2.5 py-1.5 font-medium bg-slate-700/60 text-slate-300 truncate">
+          Sec D: Listening (12)
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== 1. WELCOME & SYSTEM CHECK VIEW ==================== -->
+    <section id="welcomeView" class="space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-4">
+          <span>100% Free Browser-Based Exam Simulator</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+          Cognizant Elimination Round — Communication Portal
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+          Practice under real assessment constraints: <strong>72 questions across 4 timed sections (58 minutes total)</strong>. Uses your browser's built-in Text-to-Speech engine for listening prompts and Microphone API to record and replay your spoken responses.
+        </p>
+
+        <!-- Test Blueprint Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-blue-600">Section A • 16 Mins</div>
+            <div class="text-lg font-bold text-slate-900 mt-1">23 Questions</div>
+            <p class="text-xs text-slate-600 mt-1">Q1–10 Read Aloud sentences; Q11–23 Listen once &amp; repeat verbatim.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-indigo-600">Section B • 7 Mins</div>
+            <div class="text-lg font-bold text-slate-900 mt-1">3 Questions</div>
+            <p class="text-xs text-slate-600 mt-1">Extempore topics: 30s think countdown followed by manual 60s speaking timer.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-emerald-600">Section C • 20 Mins</div>
+            <div class="text-lg font-bold text-slate-900 mt-1">34 Questions</div>
+            <p class="text-xs text-slate-600 mt-1">Subject-Verb, Typed Tenses, Articles, Prepositions, Voice &amp; Correction.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-amber-600">Section D • 15 Mins</div>
+            <div class="text-lg font-bold text-slate-900 mt-1">12 Questions</div>
+            <p class="text-xs text-slate-600 mt-1">4 Audio clips (played once, no pause/replay) with 3 MCQs each.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hardware & Browser System Check -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <h3 class="text-lg font-bold text-slate-900 mb-1">Mandatory Pre-Test System Check</h3>
+        <p class="text-sm text-slate-500 mb-5">Verify your speakers and microphone before starting. (If microphone access is restricted in an embedded preview, the portal automatically enables a simulated recording timer fallback.)</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Speaker TTS Check -->
+          <div class="p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-4">
+            <div>
+              <div class="font-semibold text-slate-900 text-sm">1. Speaker / Text-to-Speech Check</div>
+              <div id="speakerStatus" class="text-xs text-slate-500 mt-0.5">Click test to play sample voice prompt</div>
+            </div>
+            <button onclick="testSpeaker()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shrink-0">
+              Test Audio
+            </button>
+          </div>
+
+          <!-- Mic Permission Check -->
+          <div class="p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-4">
+            <div>
+              <div class="font-semibold text-slate-900 text-sm">2. Microphone Access Check</div>
+              <div id="micStatus" class="text-xs text-slate-500 mt-0.5">Not tested yet</div>
+            </div>
+            <button onclick="testMicrophone()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shrink-0">
+              Test Mic
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-xs text-slate-500">
+            Tip: Use a wired headset in a quiet environment and click <strong>Start / Stop</strong> to record every spoken response.
+          </div>
+          <button onclick="startExam()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base shadow-md transition">
+            Start 58-Minute Assessment →
+          </button>
+        </div>
+      </div>
+
+      <!-- Gemini AI Integration Bar (Generate Fresh 72-Question Set & Standalone API Key) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-1">
+              <span>✨ Gemini AI Connected</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">AI Question Generator &amp; Speech Evaluator</h3>
+            <p id="aiDatasetStatus" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Active Question Bank: <strong>Standard Cognizant Set (72 Questions)</strong>. Generate unlimited fresh tests anytime.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" id="resetDefaultBankBtn" onclick="resetToDefaultQuestionBank()" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition">
+              Reset Default Set
+            </button>
+            <button type="button" id="generateFreshSetBtn" onclick="generateFreshAIMockSet()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-2">
+              <span id="genBtnSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+              <span id="genBtnText">✨ Generate Fresh AI Mock Set (72 Qs)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Standalone API Key Config (For downloaded/offline HTML use) -->
+        <details class="group pt-2 border-t border-slate-100">
+          <summary class="cursor-pointer text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center justify-between select-none">
+            <span>🔑 Gemini API Key Settings (Optional — required only if running downloaded HTML offline/locally)</span>
+            <span id="apiKeyBadge" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">Built-in Preview Mode</span>
+          </summary>
+          <div class="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <input type="password" id="geminiApiKeyInput" placeholder="Paste your free Google AI Studio Gemini API Key (AIza...)"
+              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:border-indigo-600 outline-none" />
+            <div class="flex gap-2">
+              <button type="button" onclick="saveGeminiApiKey()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+                Save Key
+              </button>
+              <button type="button" onclick="clearGeminiApiKey()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                Clear
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE EXAM WORKSPACE VIEW ==================== -->
+    <section id="examView" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span id="examSectionBadge" class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wide">
+            Section A • 16 Minutes
+          </span>
+          <h2 id="examSectionTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+            Part 1: Read the Sentence Aloud
+          </h2>
+        </div>
+        <div class="text-right">
+          <div class="text-xs font-semibold text-slate-400 uppercase">Progress</div>
+          <div id="questionCounter" class="text-base sm:text-lg font-extrabold text-slate-900">1 / 23</div>
+        </div>
+      </div>
+
+      <!-- Dynamic Question Card -->
+      <div id="questionCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 min-h-[260px]">
+        <!-- Populated dynamically by renderSectionA / B / C / D -->
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" id="prevBtn" onclick="prevQuestion()"
+          class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition">
+          ← Previous
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="nextSectionBtn" onclick="advanceSection(false)"
+            class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-semibold transition">
+            Skip to Next Section »
+          </button>
+          <button type="button" id="nextBtn" onclick="nextQuestion()"
+            class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow transition">
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS & EVALUATION DASHBOARD ==================== -->
+    <section id="resultsView" class="hidden space-y-6">
+      <!-- Top Score Summary Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">Assessment Completed</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Evaluation &amp; Playback Report</h2>
+            <p class="text-sm text-slate-500 mt-1">Review your auto-graded objective scores (Sections C &amp; D) and play back your recorded voice responses (Sections A &amp; B).</p>
+          </div>
+          <div class="flex gap-3">
+            <button onclick="openSourceModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition">
+              Get Full Code
+            </button>
+            <button onclick="resetExam()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+              Retake Mock Test
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+            <div class="text-xs font-bold uppercase text-blue-700">Section A (Speaking)</div>
+            <div id="resSecA" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 23</div>
+            <div class="text-xs text-slate-600 mt-1">Responses Recorded</div>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+            <div class="text-xs font-bold uppercase text-indigo-700">Section B (Extempore)</div>
+            <div id="resSecB" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 3</div>
+            <div class="text-xs text-slate-600 mt-1">Speeches Recorded</div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold uppercase text-emerald-700">Section C (Grammar)</div>
+            <div id="resSecC" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 34</div>
+            <div id="resSecCPct" class="text-xs text-slate-600 mt-1">0% Accuracy</div>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-bold uppercase text-amber-700">Section D (Listening)</div>
+            <div id="resSecD" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 12</div>
+            <div id="resSecDPct" class="text-xs text-slate-600 mt-1">0% Accuracy</div>
+          </div>
+        </div>
+
+        <!-- Total Objective Marks & Speaking Completion Summary Banner -->
+        <div id="totalMarksBanner" class="mt-6 p-5 rounded-2xl bg-slate-900 text-white grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+          <div class="sm:col-span-2 lg:col-span-1 border-b sm:border-b-0 lg:border-r border-slate-700 pb-3 sm:pb-0 lg:pr-4">
+            <div class="text-[11px] uppercase tracking-wider text-blue-400 font-bold">Total Objective Marks</div>
+            <div id="resTotalObjMarks" class="text-3xl font-extrabold text-white mt-0.5">0 / 46</div>
+            <div id="resTotalObjPct" class="text-xs text-emerald-400 font-semibold mt-0.5">0% Overall Objective Score</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Section C (Grammar &amp; Vocab)</div>
+            <div id="resBannerSecC" class="text-lg font-bold text-emerald-300 mt-0.5">0 / 34 Marks</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Section D (Listening)</div>
+            <div id="resBannerSecD" class="text-lg font-bold text-amber-300 mt-0.5">0 / 12 Marks</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Speaking Completion (A &amp; B)</div>
+            <div id="resBannerSpeaking" class="text-lg font-bold text-indigo-300 mt-0.5">0 / 26 Recorded</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personalized Improvement Suggestions ("What You Need to Change") -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex items-center gap-2.5 mb-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">What You Need to Change (Personalized Improvement Suggestions)</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mb-5">Targeted action items generated from your missed topics, listening accuracy, and speaking recordings.</p>
+        <div id="improvementSuggestionsList" class="space-y-3">
+          <!-- Dynamically populated after test completion -->
+        </div>
+      </div>
+
+      <!-- Result Tabs -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-3 gap-2 overflow-x-auto">
+          <button onclick="switchResultTab('speaking')" id="tab-speaking" class="px-4 py-2.5 text-sm font-bold rounded-t-xl bg-white border-t border-x border-slate-200 text-blue-600">
+            Sections A &amp; B Voice Playback
+          </button>
+          <button onclick="switchResultTab('grammar')" id="tab-grammar" class="px-4 py-2.5 text-sm font-semibold rounded-t-xl text-slate-600 hover:text-slate-900">
+            Section C Answer Key (34)
+          </button>
+          <button onclick="switchResultTab('listening')" id="tab-listening" class="px-4 py-2.5 text-sm font-semibold rounded-t-xl text-slate-600 hover:text-slate-900">
+            Section D Answer Key (12)
+          </button>
+        </div>
+
+        <div id="resultTabContent" class="p-6 space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal for Confirm Submit / Alerts -->
+  <div id="confirmModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900">Submit Assessment Now?</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        Are you sure you want to end the test and generate your evaluation report? Unanswered questions in Sections C and D will be marked incorrect.
+      </p>
+      <div class="mt-6 flex justify-end gap-3">
+        <button onclick="closeConfirmSubmit()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100">
+          Continue Test
+        </button>
+        <button onclick="finishExam()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">
+          Yes, Submit Test
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Source Code Export Modal (So user can copy full code to run locally for free) -->
+  <div id="sourceModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">Complete Single-File Web Portal Source Code</h3>
+          <p class="text-xs text-slate-400">Save as <code class="text-amber-300">index.html</code> and open in Chrome/Edge — 100% free, zero servers or API keys required.</p>
+        </div>
+        <button onclick="closeSourceModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+      </div>
+      <div class="p-4 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <span id="copyFeedback" class="text-xs font-semibold text-emerald-700">Ready to copy entire HTML/CSS/JS file</span>
+        <div class="flex gap-2">
+          <button onclick="copyFullSourceCode()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow">
+            Copy All Code
+          </button>
+          <button onclick="downloadHtmlFile()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+            Download index.html
+          </button>
+        </div>
+      </div>
+      <div class="p-4 overflow-auto flex-1 bg-slate-950">
+        <pre id="sourceCodeDisplay" class="text-xs text-emerald-300 font-mono whitespace-pre-wrap break-all"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <script>
+    /* ==========================================================================
+       1. COMPLETE 72-QUESTION DATASET (MATCHING COGNIZANT ASSESSMENT PATTERN)
+       ========================================================================== */
+    const DEFAULT_SECTION_A_DATA = [
+      // Q1 - Q10: Read Aloud Sentences (Visible on screen)
+      { id: 1, mode: "read", text: "Quarterly financial audits ensure complete transparency across every operational department." },
+      { id: 2, mode: "read", text: "Renewable energy infrastructure is rapidly transforming how modern cities manage peak power demand." },
+      { id: 3, mode: "read", text: "Despite unexpected supply chain delays, the engineering team delivered the prototype ahead of schedule." },
+      { id: 4, mode: "read", text: "Effective communication within cross-functional teams minimizes misunderstandings and accelerates project execution." },
+      { id: 5, mode: "read", text: "Cyber threats have grown increasingly sophisticated, requiring organizations to upgrade their encryption protocols regularly." },
+      { id: 6, mode: "read", text: "Customer feedback remains the primary driver behind our continuous product improvement strategy." },
+      { id: 7, mode: "read", text: "Before submitting the final report, verify that all statistical figures match the raw dataset." },
+      { id: 8, mode: "read", text: "Cloud computing enables businesses to scale their storage capacity dynamically without heavy upfront hardware costs." },
+      { id: 9, mode: "read", text: "Punctuality, adaptability, and accountability are essential traits for succeeding in a fast-paced corporate environment." },
+      { id: 10, mode: "read", text: "Automated testing frameworks significantly reduce manual effort while improving software reliability." },
+
+      // Q11 - Q23: Listen & Repeat Sentences (Hidden on screen, spoken once via TTS)
+      { id: 11, mode: "repeat", text: "Please submit your updated availability before Friday afternoon." },
+      { id: 12, mode: "repeat", text: "The conference room on the third floor has been reserved for the client briefing." },
+      { id: 13, mode: "repeat", text: "Heavy rainfall caused minor traffic congestion along the main highway this morning." },
+      { id: 14, mode: "repeat", text: "All new recruits must complete the mandatory data privacy training within their first week." },
+      { id: 15, mode: "repeat", text: "Our regional sales figures exceeded expectations during the third quarter." },
+      { id: 16, mode: "repeat", text: "You can reset your network password through the self-service portal." },
+      { id: 17, mode: "repeat", text: "The maintenance crew will inspect the backup generators tomorrow morning at nine." },
+      { id: 18, mode: "repeat", text: "Collaborating with international clients often requires adjusting to different time zones." },
+      { id: 19, mode: "repeat", text: "She declined the initial offer because the role required extensive relocation." },
+      { id: 20, mode: "repeat", text: "Clear documentation helps future developers understand complex codebases quickly." },
+      { id: 21, mode: "repeat", text: "The annual technical symposium attracted participants from over forty universities." },
+      { id: 22, mode: "repeat", text: "Make sure to back up your local files before installing the system update." },
+      { id: 23, mode: "repeat", text: "Strong analytical skills are vital when troubleshooting unexpected system outages." }
+    ];
+
+    // Pool of 9 Extempore Topics from the assessment pattern (3 randomly picked per test)
+    const DEFAULT_SECTION_B_POOL = [
+      "Should students be allowed to drop subjects they are not interested in? Give reasons for your answer.",
+      "Describe a dish that you like and explain how it is prepared or why it is special to you.",
+      "Talk about a time you had to stay away from home for a few days and share your experience.",
+      "Describe an unforgettable scene from one of your favourite movies.",
+      "What are some ways in which schools and parents can keep a check on peer pressure and bullying?",
+      "Talk about a movie you watched recently and explain what you liked or disliked about it.",
+      "Talk about a modern invention you are thankful for and explain why.",
+      "If you could live the life of a famous personality, who would you choose? Give reasons for your answer.",
+      "Explain how social media influences people to buy things they don't need. Give some examples."
+    ];
+
+    // Section C: 34 Grammar & Vocabulary Questions
+    const DEFAULT_SECTION_C_DATA = [
+      // 1. Subject-Verb Agreement (8 MCQs)
+      { id: 1, topic: "Subject-Verb Agreement (MCQ)", type: "mcq", question: "Neither the manager nor the team members _____ aware of the schedule change.", options: ["was", "were", "is", "has been"], answer: "were" },
+      { id: 2, topic: "Subject-Verb Agreement (MCQ)", type: "mcq", question: "Each of the applicants _____ required to submit a government-issued ID.", options: ["are", "were", "is", "have"], answer: "is" },
+      { id: 3, topic: "Subject-Verb Agreement (MCQ)", type: "mcq", question: "The quality of these electronic components _____ improved significantly this year.", options: ["have", "has", "are", "were"], answer: "has" },
+      { id: 4, topic: "Subject-Verb Agreement (MCQ)", type: "mcq", question: "Ten kilometers _____ a long distance to walk in extreme heat.", options: ["are", "were", "is", "have been"], answer: "is" },
+      { id: 5, topic: "Subject-Verb Agreement (MCQ)", type: "mcq", question: "Either Riya or her colleagues _____ responsible for updating the client tracker.", options: ["is", "was", "are", "has"], answer: "are" },
+      { id: 6, topic: "Subject-Verb Agreement (MCQ)", type: "mcq", question: "The committee _____ divided in its opinion regarding the new policy.", options: ["are", "is", "were", "have"], answer: "is" },
+      { id: 7, topic: "Subject-Verb Agreement (MCQ)", type: "mcq", question: "A number of employees _____ requested flexible working hours.", options: ["has", "have", "was", "is"], answer: "have" },
+      { id: 8, topic: "Subject-Verb Agreement (MCQ)", type: "mcq", question: "Mathematics, along with physics, _____ among his strongest subjects.", options: ["are", "were", "is", "have been"], answer: "is" },
+
+      // 2. Tenses — Fill in the Blanks (8 Type-In Questions)
+      { id: 9, topic: "Tenses (Type the Verb Form)", type: "text", question: "By the time the auditors arrive tomorrow, we __________ (complete) the financial reconciliation.", answer: "will have completed" },
+      { id: 10, topic: "Tenses (Type the Verb Form)", type: "text", question: "She __________ (work) at this firm for five years before she got promoted to lead analyst.", answer: "had worked", altAnswers: ["had been working"] },
+      { id: 11, topic: "Tenses (Type the Verb Form)", type: "text", question: "Look at those dark clouds; it __________ (rain) heavily soon.", answer: "will rain", altAnswers: ["is going to rain"] },
+      { id: 12, topic: "Tenses (Type the Verb Form)", type: "text", question: "They __________ (negotiate) the contract terms since early morning.", answer: "have been negotiating" },
+      { id: 13, topic: "Tenses (Type the Verb Form)", type: "text", question: "If he __________ (inform) us earlier, we would have arranged the backup server.", answer: "had informed" },
+      { id: 14, topic: "Tenses (Type the Verb Form)", type: "text", question: "Every morning, the system automatically __________ (generate) an error log at 6:00 AM.", answer: "generates" },
+      { id: 15, topic: "Tenses (Type the Verb Form)", type: "text", question: "While I __________ (review) the presentation slides, the power suddenly went out.", answer: "was reviewing" },
+      { id: 16, topic: "Tenses (Type the Verb Form)", type: "text", question: "The parcel __________ (deliver) to the wrong address yesterday afternoon.", answer: "was delivered" },
+
+      // 3. Articles (6 MCQs)
+      { id: 17, topic: "Articles (MCQ)", type: "mcq", question: "He is _____ honest professional who never compromises on ethics.", options: ["a", "an", "the", "no article"], answer: "an" },
+      { id: 18, topic: "Articles (MCQ)", type: "mcq", question: "_____ European delegation will visit our Hyderabad campus next week.", options: ["An", "A", "The", "no article"], answer: "A" },
+      { id: 19, topic: "Articles (MCQ)", type: "mcq", question: "She graduated from _____ university known for its research in renewable energy.", options: ["an", "a", "the", "no article"], answer: "a" },
+      { id: 20, topic: "Articles (MCQ)", type: "mcq", question: "_____ higher you climb, _____ colder the air becomes.", options: ["A, a", "The, a", "The, the", "An, the"], answer: "The, the" },
+      { id: 21, topic: "Articles (MCQ)", type: "mcq", question: "Copper is _____ useful conductor of electricity.", options: ["an", "a", "the", "no article"], answer: "a" },
+      { id: 22, topic: "Articles (MCQ)", type: "mcq", question: "We need to discuss _____ urgency of the server migration in today's stand-up.", options: ["a", "an", "the", "no article"], answer: "the" },
+
+      // 4. Prepositions (6 MCQs)
+      { id: 23, topic: "Prepositions (MCQ)", type: "mcq", question: "The senior architect is proficient _____ designing scalable cloud systems.", options: ["at", "in", "on", "with"], answer: "in" },
+      { id: 24, topic: "Prepositions (MCQ)", type: "mcq", question: "The final decision rests entirely _____ the board of directors.", options: ["on", "with", "at", "to"], answer: "with" },
+      { id: 25, topic: "Prepositions (MCQ)", type: "mcq", question: "Despite tight deadlines, the team complied _____ all regulatory guidelines.", options: ["to", "with", "for", "by"], answer: "with" },
+      { id: 26, topic: "Prepositions (MCQ)", type: "mcq", question: "The train arrived _____ the station twenty minutes behind schedule.", options: ["in", "at", "on", "to"], answer: "at" },
+      { id: 27, topic: "Prepositions (MCQ)", type: "mcq", question: "She has been working on this migration project _____ October.", options: ["for", "from", "since", "during"], answer: "since" },
+      { id: 28, topic: "Prepositions (MCQ)", type: "mcq", question: "We must refrain _____ making assumptions until the test data is verified.", options: ["to", "from", "of", "with"], answer: "from" },
+
+      // 5. Active & Passive Voice (3 MCQs)
+      { id: 29, topic: "Active & Passive Voice (MCQ)", type: "mcq", question: "Convert to Passive Voice: 'The security team blocked the unauthorized login attempt immediately.'", options: [
+        "The unauthorized login attempt is blocked immediately by the security team.",
+        "The unauthorized login attempt was blocked immediately by the security team.",
+        "The unauthorized login attempt had been blocked immediately by the security team.",
+        "The unauthorized login attempt was being blocked immediately by the security team."
+      ], answer: "The unauthorized login attempt was blocked immediately by the security team." },
+      { id: 30, topic: "Active & Passive Voice (MCQ)", type: "mcq", question: "Convert to Active Voice: 'The quarterly performance report is being prepared by the finance department.'", options: [
+        "The finance department prepares the quarterly performance report.",
+        "The finance department has prepared the quarterly performance report.",
+        "The finance department is preparing the quarterly performance report.",
+        "The finance department was preparing the quarterly performance report."
+      ], answer: "The finance department is preparing the quarterly performance report." },
+      { id: 31, topic: "Active & Passive Voice (MCQ)", type: "mcq", question: "Convert to Passive Voice: 'Who designed this automated workflow?'", options: [
+        "By whom was this automated workflow designed?",
+        "By whom is this automated workflow designed?",
+        "Who was this automated workflow designed?",
+        "By who was this automated workflow designed?"
+      ], answer: "By whom was this automated workflow designed?" },
+
+      // 6. Sentence Correction (3 MCQs)
+      { id: 32, topic: "Sentence Correction (MCQ)", type: "mcq", question: "Identify the grammatically correct sentence:", options: [
+        "Hardly had the meeting started than the fire alarm went off.",
+        "Hardly had the meeting started when the fire alarm went off.",
+        "Hardly the meeting had started when the fire alarm went off.",
+        "Hardly had the meeting started then the fire alarm went off."
+      ], answer: "Hardly had the meeting started when the fire alarm went off." },
+      { id: 33, topic: "Sentence Correction (MCQ)", type: "mcq", question: "Identify the grammatically correct sentence:", options: [
+        "One of my friend are moving to Bengaluru next month.",
+        "One of my friends are moving to Bengaluru next month.",
+        "One of my friends is moving to Bengaluru next month.",
+        "One of my friend is moving to Bengaluru next month."
+      ], answer: "One of my friends is moving to Bengaluru next month." },
+      { id: 34, topic: "Sentence Correction (MCQ)", type: "mcq", question: "Identify the grammatically correct sentence:", options: [
+        "Despite of the heavy rain, the event proceeded as planned.",
+        "Despite the heavy rain, the event proceeded as planned.",
+        "In spite the heavy rain, the event proceeded as planned.",
+        "Despite of heavy rain, the event proceeded as planned."
+      ], answer: "Despite the heavy rain, the event proceeded as planned." }
+    ];
+
+    // Section D: 4 Audio Clips x 3 MCQs each = 12 Questions
+    const DEFAULT_SECTION_D_CLIPS = [
+      {
+        clipId: 1,
+        title: "Audio Clip 1: Workplace Facility Notice",
+        script: "Attention all staff. Due to scheduled electrical maintenance on the fourth floor this Saturday between 9:00 AM and 2:00 PM, all desktop workstations in the East Wing must be shut down completely before you leave on Friday evening. Laptop users may work remotely during this window, though access to the local intranet drive will be temporarily unavailable. Regular server operations will resume at 2:30 PM on Saturday.",
+        questions: [
+          { id: 1, question: "Why is the East Wing shutting down workstations this weekend?", options: ["Network cable replacement", "Scheduled electrical maintenance", "Office relocation", "Software license renewal"], answer: "Scheduled electrical maintenance" },
+          { id: 2, question: "What limitation will remote laptop users face during the maintenance window?", options: ["Inability to send external emails", "No access to the local intranet drive", "Mandatory VPN disconnection", "Complete internet outage"], answer: "No access to the local intranet drive" },
+          { id: 3, question: "When will regular server operations resume?", options: ["Friday at 6:00 PM", "Saturday at 2:00 PM", "Saturday at 2:30 PM", "Monday at 9:00 AM"], answer: "Saturday at 2:30 PM" }
+        ]
+      },
+      {
+        clipId: 2,
+        title: "Audio Clip 2: Technical Support Call",
+        script: "Thank you for calling SwiftTech Support. My name is Arjun. Before we troubleshoot your router connectivity issue, please note that resetting the device to factory settings will erase any custom Wi-Fi names and passwords you configured. If you prefer to keep those settings, we can first try flushing the DNS cache and restarting the modem for sixty seconds. Which option would you like to proceed with?",
+        questions: [
+          { id: 4, question: "What happens if the customer performs a factory reset?", options: ["The warranty becomes void", "Custom Wi-Fi names and passwords are erased", "The router firmware downgrades", "Billing cycles reset"], answer: "Custom Wi-Fi names and passwords are erased" },
+          { id: 5, question: "What alternative does Arjun suggest first?", options: ["Replacing the Ethernet cable", "Flushing the DNS cache and restarting the modem", "Contacting the internet service provider", "Upgrading the router hardware"], answer: "Flushing the DNS cache and restarting the modem" },
+          { id: 6, question: "How long does the suggested modem restart take?", options: ["30 seconds", "45 seconds", "60 seconds", "2 minutes"], answer: "60 seconds" }
+        ]
+      },
+      {
+        clipId: 3,
+        title: "Audio Clip 3: Mobile App Release Briefing",
+        script: "Hi team, quick update on the mobile app rollout. Our QA engineers resolved four critical login bugs yesterday, which puts us back on track for Wednesday's beta release. However, the payment gateway integration is still awaiting final compliance approval from our banking partner, so we will launch the beta with wallet-only checkout first and enable card payments in next week's patch.",
+        questions: [
+          { id: 7, question: "When is the beta release scheduled?", options: ["Yesterday", "Wednesday", "Friday", "Next Monday"], answer: "Wednesday" },
+          { id: 8, question: "Why are card payments delayed?", options: ["Unresolved UI bugs", "Server capacity limits", "Pending compliance approval from the banking partner", "Security breach on the gateway"], answer: "Pending compliance approval from the banking partner" },
+          { id: 9, question: "Which payment method will be available in the initial beta launch?", options: ["Credit cards only", "Net banking", "Wallet-only checkout", "Cash on delivery"], answer: "Wallet-only checkout" }
+        ]
+      },
+      {
+        clipId: 4,
+        title: "Audio Clip 4: Urban Transit Sustainability Report",
+        script: "Recent urban transit studies indicate that switching just twenty percent of daily single-occupancy car commutes to electric buses reduces metropolitan carbon emissions by nearly fourteen percent. While upfront fleet procurement costs remain higher than diesel alternatives, lower fuel expenses and reduced mechanical maintenance allow transit agencies to break even within four years of deployment.",
+        questions: [
+          { id: 10, question: "What commuter shift was analyzed in the study?", options: ["14% switching to bicycles", "20% switching from single-occupancy cars to electric buses", "50% working from home", "25% switching to metro rail"], answer: "20% switching from single-occupancy cars to electric buses" },
+          { id: 11, question: "What is the primary financial challenge of adopting electric buses?", options: ["Higher daily fuel costs", "Frequent engine replacements", "Higher upfront fleet procurement costs", "Expensive driver licensing"], answer: "Higher upfront fleet procurement costs" },
+          { id: 12, question: "How long does it take transit agencies to break even on the investment?", options: ["Two years", "Three years", "Four years", "Six years"], answer: "Four years" }
+        ]
+      }
+    ];
+
+    // Active mutable question banks (initialized from defaults; replaceable by Gemini AI)
+    let SECTION_A_DATA = JSON.parse(JSON.stringify(DEFAULT_SECTION_A_DATA));
+    let SECTION_B_POOL = [...DEFAULT_SECTION_B_POOL];
+    let SECTION_C_DATA = JSON.parse(JSON.stringify(DEFAULT_SECTION_C_DATA));
+    let SECTION_D_CLIPS = JSON.parse(JSON.stringify(DEFAULT_SECTION_D_CLIPS));
+
+    /* ==========================================================================
+       2. APPLICATION STATE & HARDWARE MANAGERS
+       ========================================================================== */
+    const SECTION_DURATIONS = {
+      A: 16 * 60, // 16 mins
+      B: 7 * 60,  // 7 mins
+      C: 20 * 60, // 20 mins
+      D: 15 * 60  // 15 mins
+    };
+
+    let state = {
+      currentSection: "A", // "A" | "B" | "C" | "D"
+      qIndex: 0,
+      globalSeconds: 58 * 60,
+      sectionSeconds: SECTION_DURATIONS.A,
+      selectedBTopics: [],
+      recordings: {},
+      playedOnce: {},
+      answersC: {},
+      answersD: {},
+      isRecording: false,
+      recSeconds: 0,
+      secBPhase: "idle", // "idle" | "think" | "ready_to_speak" | "speak" | "done"
+      secBSubTimer: 0
+    };
+
+    let globalInterval = null;
+    let subInterval = null;
+    let mediaStream = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let micAvailable = false;
+
+    /* ==========================================================================
+       3. UTILITY & HARDWARE CHECK FUNCTIONS
+       ========================================================================== */
+    function showToast(msg) {
+      const toast = document.getElementById("toastBanner");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add("hidden"), 3500);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60);
+      const s = Math.max(0, sec) % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function speakTextOnce(text, onStart, onEnd) {
+      try {
+        if (!("speechSynthesis" in window) || !window.speechSynthesis) {
+          playFallbackChime();
+          showToast("SpeechSynthesis unavailable — played audio chime fallback.");
+          if (onEnd) onEnd();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.95;
+        utter.pitch = 1.0;
+        let started = false;
+        utter.onstart = () => {
+          started = true;
+          if (onStart) onStart();
+        };
+        utter.onend = () => {
+          if (onEnd) onEnd();
+        };
+        utter.onerror = () => {
+          playFallbackChime();
+          if (onEnd) onEnd();
+        };
+        window.speechSynthesis.speak(utter);
+
+        // Fallback chime if sandboxed iframe blocks SpeechSynthesis silently
+        setTimeout(() => {
+          if (!started) {
+            playFallbackChime();
+            if (onStart) onStart();
+            setTimeout(() => {
+              if (onEnd) onEnd();
+            }, 1200);
+          }
+        }, 400);
+      } catch (err) {
+        playFallbackChime();
+        if (onEnd) onEnd();
+      }
+    }
+
+    function playFallbackChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+    }
+
+    function testSpeaker() {
+      const statusEl = document.getElementById("speakerStatus");
+      statusEl.textContent = "Playing sample audio check...";
+      statusEl.className = "text-xs text-blue-600 font-semibold mt-0.5";
+      playFallbackChime();
+      speakTextOnce(
+        "Audio check successful. Your speakers are working properly.",
+        () => {
+          statusEl.textContent = "✓ Speaker audio verified!";
+          statusEl.className = "text-xs text-emerald-600 font-semibold mt-0.5";
+        },
+        () => {
+          statusEl.textContent = "✓ Speaker audio verified!";
+          statusEl.className = "text-xs text-emerald-600 font-semibold mt-0.5";
+          showToast("Speaker check completed!");
+        }
+      );
+    }
+
+    async function testMicrophone() {
+      const statusEl = document.getElementById("micStatus");
+      statusEl.textContent = "Requesting microphone access...";
+      statusEl.className = "text-xs text-blue-600 font-semibold mt-0.5";
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error("MediaDevices unavailable");
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(track => track.stop());
+        micAvailable = true;
+        statusEl.textContent = "✓ Microphone connected and ready!";
+        statusEl.className = "text-xs text-emerald-600 font-semibold mt-0.5";
+        showToast("Microphone verified!");
+      } catch (err) {
+        micAvailable = false;
+        statusEl.textContent = "⚠ Mic blocked by preview sandbox — Simulated Recording mode enabled.";
+        statusEl.className = "text-xs text-amber-600 font-semibold mt-0.5";
+        showToast("Mic restricted in iframe; simulated timer mode is ready.");
+      }
+    }
+
+    /* ==========================================================================
+       4. RECORDING ENGINE (REAL MEDIARECORDER + IFRAME SANDBOX FALLBACK)
+       ========================================================================== */
+    async function startVoiceCapture(recordKey, onTick, onComplete) {
+      if (state.isRecording) return;
+      state.isRecording = true;
+      state.recSeconds = 0;
+
+      let usingRealMic = false;
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(mediaStream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) audioChunks.push(e.data);
+          };
+          mediaRecorder.onstop = () => {
+            const mimeType = mediaRecorder.mimeType || "audio/webm";
+            const blob = new Blob(audioChunks, { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            state.recordings[recordKey] = {
+              url,
+              blob,
+              mimeType,
+              durationSec: state.recSeconds,
+              simulated: false,
+              aiEval: null
+            };
+            if (mediaStream) {
+              mediaStream.getTracks().forEach(t => t.stop());
+              mediaStream = null;
+            }
+            if (onComplete) onComplete();
+          };
+          mediaRecorder.start();
+          usingRealMic = true;
+          micAvailable = true;
+        }
+      } catch (err) {
+        usingRealMic = false;
+      }
+
+      clearInterval(subInterval);
+      subInterval = setInterval(() => {
+        state.recSeconds++;
+        if (onTick) onTick(state.recSeconds, usingRealMic);
+      }, 1000);
+
+      state._finishFallback = () => {
+        if (!usingRealMic) {
+          state.recordings[recordKey] = {
+            url: null,
+            blob: null,
+            mimeType: null,
+            durationSec: Math.max(1, state.recSeconds),
+            simulated: true,
+            aiEval: null
+          };
+          if (onComplete) onComplete();
+        }
+      };
+    }
+
+    function stopVoiceCapture() {
+      if (!state.isRecording) return;
+      state.isRecording = false;
+      clearInterval(subInterval);
+
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      } else if (state._finishFallback) {
+        state._finishFallback();
+      }
+    }
+
+    /* ==========================================================================
+       5. EXAM LIFECYCLE & NAVIGATION
+       ========================================================================== */
+    function setElementVisible(id, visible) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle("hidden", !visible);
+      }
+    }
+
+    function startExam() {
+      const shuffled = [...SECTION_B_POOL].sort(() => 0.5 - Math.random());
+      state.selectedBTopics = shuffled.slice(0, 3);
+
+      state.currentSection = "A";
+      state.qIndex = 0;
+      state.globalSeconds = 58 * 60;
+      state.sectionSeconds = SECTION_DURATIONS.A;
+      state.recordings = {};
+      state.playedOnce = {};
+      state.answersC = {};
+      state.answersD = {};
+
+      setElementVisible("welcomeView", false);
+      setElementVisible("resultsView", false);
+      setElementVisible("examView", true);
+      setElementVisible("headerTimers", true);
+      setElementVisible("sectionStepper", true);
+      setElementVisible("headerCodeBtn", false);
+
+      startGlobalTimers();
+      renderCurrentQuestion();
+    }
+
+    function startGlobalTimers() {
+      clearInterval(globalInterval);
+      updateTimerUI();
+      globalInterval = setInterval(() => {
+        state.globalSeconds--;
+        state.sectionSeconds--;
+        updateTimerUI();
+
+        if (state.globalSeconds <= 0) {
+          showToast("Total 58-minute time expired! Submitting assessment...");
+          finishExam();
+          return;
+        }
+
+        if (state.sectionSeconds <= 0) {
+          showToast(`Section ${state.currentSection} time expired! Moving to next section.`);
+          advanceSection(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const gEl = document.getElementById("globalTimerDisplay");
+      const sEl = document.getElementById("sectionTimerDisplay");
+      if (gEl) gEl.textContent = formatTime(state.globalSeconds);
+      if (sEl) sEl.textContent = formatTime(state.sectionSeconds);
+    }
+
+    function updateStepperUI() {
+      ["A", "B", "C", "D"].forEach(sec => {
+        const el = document.getElementById(`step-${sec}`);
+        if (!el) return;
+        if (sec === state.currentSection) {
+          el.className = "rounded-lg px-2.5 py-1.5 font-bold bg-blue-600 text-white truncate shadow-xs";
+        } else {
+          el.className = "rounded-lg px-2.5 py-1.5 font-medium bg-slate-700/60 text-slate-300 truncate";
+        }
+      });
+    }
+
+    function cleanupBeforeNavigation() {
+      try {
+        if ("speechSynthesis" in window && window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      try {
+        if (state.isRecording) {
+          stopVoiceCapture();
+        }
+      } catch (e) {
+        state.isRecording = false;
+      }
+      clearInterval(subInterval);
+      state.secBPhase = "idle";
+    }
+
+    function getSectionLength(sec) {
+      if (sec === "A") return SECTION_A_DATA.length;
+      if (sec === "B") return state.selectedBTopics.length;
+      if (sec === "C") return SECTION_C_DATA.length;
+      if (sec === "D") return SECTION_D_CLIPS.length;
+      return 0;
+    }
+
+    function prevQuestion() {
+      cleanupBeforeNavigation();
+      if (state.qIndex > 0) {
+        state.qIndex--;
+        renderCurrentQuestion();
+      } else {
+        const order = ["A", "B", "C", "D"];
+        const idx = order.indexOf(state.currentSection);
+        if (idx > 0) {
+          state.currentSection = order[idx - 1];
+          state.sectionSeconds = SECTION_DURATIONS[state.currentSection];
+          state.qIndex = getSectionLength(state.currentSection) - 1;
+          renderCurrentQuestion();
+        }
+      }
+    }
+
+    function nextQuestion() {
+      cleanupBeforeNavigation();
+      const maxLen = getSectionLength(state.currentSection);
+      if (state.qIndex < maxLen - 1) {
+        state.qIndex++;
+        renderCurrentQuestion();
+      } else {
+        advanceSection(true);
+      }
+    }
+
+    function advanceSection(auto = false) {
+      cleanupBeforeNavigation();
+      const order = ["A", "B", "C", "D"];
+      const idx = order.indexOf(state.currentSection);
+      if (idx < order.length - 1) {
+        state.currentSection = order[idx + 1];
+        state.sectionSeconds = SECTION_DURATIONS[state.currentSection];
+        state.qIndex = 0;
+        renderCurrentQuestion();
+        if (!auto) showToast(`Moved to Section ${state.currentSection}`);
+      } else {
+        openConfirmSubmit();
+      }
+    }
+
+    function renderCurrentQuestion() {
+      updateStepperUI();
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const nextSecBtn = document.getElementById("nextSectionBtn");
+
+      if (prevBtn) prevBtn.disabled = state.currentSection === "A" && state.qIndex === 0;
+      const isLastOverall = state.currentSection === "D" && state.qIndex === SECTION_D_CLIPS.length - 1;
+      if (nextBtn) nextBtn.textContent = isLastOverall ? "Review & Submit →" : "Next Question →";
+      if (nextSecBtn) nextSecBtn.classList.toggle("hidden", state.currentSection === "D");
+
+      if (state.currentSection === "A") renderSectionA(state.qIndex);
+      else if (state.currentSection === "B") renderSectionB(state.qIndex);
+      else if (state.currentSection === "C") renderSectionC(state.qIndex);
+      else if (state.currentSection === "D") renderSectionD(state.qIndex);
+    }
+
+    /* -------------------- SECTION A: READ & REPEAT (23 QUESTIONS) -------------------- */
+    function renderSectionA(idx) {
+      const item = SECTION_A_DATA[idx];
+      const recKey = `A_${item.id}`;
+      const playedKey = `A_play_${item.id}`;
+      const existingRec = state.recordings[recKey];
+      const hasPlayed = !!state.playedOnce[playedKey];
+
+      document.getElementById("examSectionBadge").textContent = "Section A • 16 Minutes";
+      document.getElementById("examSectionTitle").textContent =
+        item.mode === "read" ? "Part 1: Read the Sentence Aloud" : "Part 2: Listen Once & Repeat Verbatim";
+      document.getElementById("questionCounter").textContent = `${idx + 1} / ${SECTION_A_DATA.length}`;
+
+      const card = document.getElementById("questionCard");
+      card.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${
+              item.mode === "read" ? "bg-blue-50 text-blue-700" : "bg-purple-50 text-purple-700"
+            }">
+              ${item.mode === "read" ? "Questions 1–10 • Visual Prompt" : "Questions 11–23 • Audio Only (Plays Once)"}
+            </span>
+            ${existingRec ? `<span class="text-xs font-bold text-emerald-600">✓ Response Recorded (${existingRec.durationSec}s)</span>` : ""}
+          </div>
+
+          ${
+            item.mode === "read"
+              ? `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-lg sm:text-xl font-semibold text-slate-900 leading-relaxed">
+                  "${item.text}"
+                </div>`
+              : `<div class="p-6 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-bold text-purple-300">Audio Prompt #${item.id}</div>
+                    <p class="text-xs text-slate-300 mt-1">Click Play Audio once, listen carefully, and repeat the exact sentence into your microphone.</p>
+                  </div>
+                  <button type="button" id="secAPlayBtn" onclick="playSectionAPrompt(${idx})"
+                    ${hasPlayed ? "disabled" : ""}
+                    class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shrink-0 transition ${
+                      hasPlayed
+                        ? "bg-slate-700 text-slate-400 cursor-not-allowed"
+                        : "bg-purple-600 hover:bg-purple-500 text-white shadow"
+                    }">
+                    ${hasPlayed ? "Audio Played (1/1)" : "▶ Play Sentence Once"}
+                  </button>
+                </div>`
+          }
+
+          <!-- Voice Recorder Controls -->
+          <div class="p-5 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div id="secAEq" class="hidden flex items-end gap-1 h-6">
+                <span class="w-1 bg-rose-500 rounded-full eq-bar"></span>
+                <span class="w-1 bg-rose-500 rounded-full eq-bar"></span>
+                <span class="w-1 bg-rose-500 rounded-full eq-bar"></span>
+                <span class="w-1 bg-rose-500 rounded-full eq-bar"></span>
+              </div>
+              <div>
+                <div id="secARecStatus" class="text-sm font-bold text-slate-800">
+                  ${existingRec ? "Recording saved. You can re-record or proceed." : "Click Start Recording when ready to speak"}
+                </div>
+                <div id="secARecTimer" class="text-xs text-slate-500 font-mono mt-0.5">00:00</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="secAStartBtn" onclick="toggleSectionARecord(${idx}, true)"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+                ● Start Recording
+              </button>
+              <button type="button" id="secAStopBtn" onclick="toggleSectionARecord(${idx}, false)" disabled
+                class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold disabled:opacity-40 transition">
+                ■ Stop &amp; Save
+              </button>
+            </div>
+          </div>
+
+          ${
+            existingRec && existingRec.url
+              ? `<div class="pt-1">
+                  <div class="text-xs font-semibold text-slate-500 mb-1">Playback Preview:</div>
+                  <audio controls src="${existingRec.url}" class="w-full h-9"></audio>
+                </div>`
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    function playSectionAPrompt(idx) {
+      const item = SECTION_A_DATA[idx];
+      const playedKey = `A_play_${item.id}`;
+      if (state.playedOnce[playedKey]) return;
+      state.playedOnce[playedKey] = true;
+
+      const btn = document.getElementById("secAPlayBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Speaking...";
+        btn.className = "px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shrink-0 bg-amber-600 text-white";
+      }
+
+      speakTextOnce(item.text, null, () => {
+        if (state.currentSection === "A" && state.qIndex === idx) {
+          renderSectionA(idx);
+        }
+      });
+    }
+
+    function toggleSectionARecord(idx, start) {
+      const item = SECTION_A_DATA[idx];
+      const recKey = `A_${item.id}`;
+      if (start) {
+        document.getElementById("secAStartBtn").disabled = true;
+        document.getElementById("secAStopBtn").disabled = false;
+        document.getElementById("secAEq").classList.remove("hidden");
+        document.getElementById("secARecStatus").textContent = "Recording in progress... Speak clearly.";
+
+        startVoiceCapture(
+          recKey,
+          (sec) => {
+            const t = document.getElementById("secARecTimer");
+            if (t) t.textContent = formatTime(sec);
+          },
+          () => {
+            if (state.currentSection === "A" && state.qIndex === idx) {
+              renderSectionA(idx);
+            }
+          }
+        );
+      } else {
+        stopVoiceCapture();
+      }
+    }
+
+    /* -------------------- SECTION B: EXTEMPORE TOPICS (3 QUESTIONS) -------------------- */
+    function renderSectionB(idx) {
+      const topic = state.selectedBTopics[idx];
+      const recKey = `B_${idx + 1}`;
+      const existingRec = state.recordings[recKey];
+
+      document.getElementById("examSectionBadge").textContent = "Section B • 7 Minutes";
+      document.getElementById("examSectionTitle").textContent = "Extempore Speaking (30s Think • 60s Speak)";
+      document.getElementById("questionCounter").textContent = `${idx + 1} / ${state.selectedBTopics.length}`;
+
+      const card = document.getElementById("questionCard");
+      card.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+              Topic Prompt #${idx + 1}
+            </span>
+            ${existingRec ? `<span class="text-xs font-bold text-emerald-600">✓ Speech Recorded (${existingRec.durationSec}s)</span>` : ""}
+          </div>
+
+          <div class="p-6 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+            <div class="text-xs font-bold uppercase text-indigo-600 mb-1">Speak for 1 Minute on:</div>
+            <p class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">${topic}</p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <div id="secBPhaseLabel" class="text-sm font-bold text-slate-900">
+                ${existingRec ? "Speech completed & saved." : "Click Think Timer for 30s Preparation, then click Speak when ready"}
+              </div>
+              <div id="secBCountdown" class="text-2xl font-mono font-extrabold text-indigo-600 mt-1">
+                ${existingRec ? `Recorded: ${existingRec.durationSec}s` : "00:30"}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="secBStartBtn" onclick="handleSectionBPrimaryBtn(${idx})"
+                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow transition">
+                ${existingRec ? "Completed" : "Think Timer"}
+              </button>
+              <button type="button" id="secBStopBtn" onclick="finishSectionBSpeak(${idx})" disabled
+                class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold disabled:opacity-40 transition">
+                ■ Stop Speaking
+              </button>
+            </div>
+          </div>
+
+          ${
+            existingRec && existingRec.url
+              ? `<div>
+                  <div class="text-xs font-semibold text-slate-500 mb-1">Recorded Speech Playback:</div>
+                  <audio controls src="${existingRec.url}" class="w-full h-9"></audio>
+                </div>`
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    function handleSectionBPrimaryBtn(idx) {
+      if (state.secBPhase === "ready_to_speak") {
+        beginSectionBSpeaking(idx);
+      } else if (state.secBPhase === "idle" || state.secBPhase === "done") {
+        startSectionBThinkTimer(idx);
+      }
+    }
+
+    function startSectionBThinkTimer(idx) {
+      clearInterval(subInterval);
+      state.secBPhase = "think";
+      state.secBSubTimer = 30;
+
+      const startBtn = document.getElementById("secBStartBtn");
+      const stopBtn = document.getElementById("secBStopBtn");
+      const label = document.getElementById("secBPhaseLabel");
+      const clock = document.getElementById("secBCountdown");
+
+      startBtn.disabled = true;
+      startBtn.textContent = "Think Timer";
+      startBtn.className = "px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold opacity-60 cursor-not-allowed transition";
+      stopBtn.disabled = true;
+      label.textContent = "Phase 1: Think Timer (30 seconds — Organize your points...)";
+      clock.className = "text-2xl font-mono font-extrabold text-indigo-600 mt-1";
+      clock.textContent = formatTime(state.secBSubTimer);
+
+      subInterval = setInterval(() => {
+        state.secBSubTimer--;
+        if (clock) clock.textContent = formatTime(state.secBSubTimer);
+
+        if (state.secBSubTimer <= 0) {
+          clearInterval(subInterval);
+          state.secBPhase = "ready_to_speak";
+          if (label) label.textContent = "Think time finished! Click 'Speak' when you are ready to start recording (60s).";
+          if (clock) {
+            clock.className = "text-2xl font-mono font-extrabold text-emerald-600 mt-1";
+            clock.textContent = formatTime(60);
+          }
+          if (startBtn) {
+            startBtn.disabled = false;
+            startBtn.textContent = "Speak";
+            startBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition";
+          }
+        }
+      }, 1000);
+    }
+
+    function beginSectionBSpeaking(idx) {
+      const recKey = `B_${idx + 1}`;
+      state.secBPhase = "speak";
+      let speakLeft = 60;
+
+      const startBtn = document.getElementById("secBStartBtn");
+      const stopBtn = document.getElementById("secBStopBtn");
+      const label = document.getElementById("secBPhaseLabel");
+      const clock = document.getElementById("secBCountdown");
+
+      if (startBtn) {
+        startBtn.disabled = true;
+        startBtn.textContent = "Speak";
+        startBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold opacity-75 cursor-not-allowed transition";
+      }
+      if (stopBtn) stopBtn.disabled = false;
+      if (label) label.textContent = "Phase 2: SPEAK NOW (Recording for 60 seconds...)";
+      if (clock) {
+        clock.className = "text-2xl font-mono font-extrabold text-rose-600 mt-1";
+        clock.textContent = formatTime(speakLeft);
+      }
+
+      startVoiceCapture(
+        recKey,
+        (elapsed) => {
+          const rem = Math.max(0, 60 - elapsed);
+          if (clock) clock.textContent = formatTime(rem);
+          if (rem <= 0) {
+            finishSectionBSpeak(idx);
+          }
+        },
+        () => {
+          if (state.currentSection === "B" && state.qIndex === idx) {
+            renderSectionB(idx);
+          }
+        }
+      );
+    }
+
+    function finishSectionBSpeak(idx) {
+      clearInterval(subInterval);
+      if (state.secBPhase !== "speak") return;
+      state.secBPhase = "done";
+      const startBtn = document.getElementById("secBStartBtn");
+      if (startBtn) {
+        startBtn.textContent = "Completed";
+      }
+      stopVoiceCapture();
+      if (state.currentSection === "B" && state.qIndex === idx) {
+        renderSectionB(idx);
+      }
+    }
+
+    /* -------------------- SECTION C: GRAMMAR & VOCABULARY (34 QUESTIONS) -------------------- */
+    function renderSectionC(idx) {
+      const q = SECTION_C_DATA[idx];
+      const savedAns = state.answersC[q.id] || "";
+
+      document.getElementById("examSectionBadge").textContent = "Section C • 20 Minutes";
+      document.getElementById("examSectionTitle").textContent = q.topic;
+      document.getElementById("questionCounter").textContent = `${idx + 1} / ${SECTION_C_DATA.length}`;
+
+      let inputBlock = "";
+      if (q.type === "mcq") {
+        const optionsHtml = q.options.map((opt, i) => {
+          const letter = String.fromCharCode(65 + i);
+          const isSelected = savedAns === opt;
+          return `
+            <label onclick="selectSectionCAnswer(${q.id}, ${i})"
+              class="flex items-center gap-3.5 p-4 rounded-xl border cursor-pointer transition ${
+                isSelected
+                  ? "bg-blue-50 border-blue-600 text-blue-950 font-semibold shadow-xs"
+                  : "bg-white border-slate-200 hover:bg-slate-50 text-slate-800"
+              }">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold ${
+                isSelected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600"
+              }">${letter}</span>
+              <span class="text-sm sm:text-base">${opt}</span>
+            </label>
+          `;
+        }).join("");
+        inputBlock = `<div class="grid grid-cols-1 gap-3 mt-4">${optionsHtml}</div>`;
+      } else {
+        inputBlock = `
+          <div class="mt-5 space-y-2">
+            <label class="block text-xs font-bold uppercase text-slate-500">Type the exact verb tense form:</label>
+            <input type="text" id="secCTextInput" value="${savedAns.replace(/"/g, "&quot;")}"
+              oninput="state.answersC[${q.id}] = this.value"
+              placeholder="Type your answer here..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-base font-medium" />
+          </div>
+        `;
+      }
+
+      document.getElementById("questionCard").innerHTML = `
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Question ${q.id} of 34</div>
+          <p class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">${q.question}</p>
+          ${inputBlock}
+        </div>
+      `;
+    }
+
+    function selectSectionCAnswer(qId, optIndex) {
+      const q = SECTION_C_DATA.find(item => item.id === qId);
+      if (q && q.options[optIndex] !== undefined) {
+        state.answersC[qId] = q.options[optIndex];
+      }
+      renderSectionC(state.qIndex);
+    }
+
+    /* -------------------- SECTION D: LISTENING COMPREHENSION (4 CLIPS x 3 MCQs) -------------------- */
+    function renderSectionD(clipIdx) {
+      const clip = SECTION_D_CLIPS[clipIdx];
+      const clipKey = `D_clip_${clip.clipId}`;
+      const isPlayed = !!state.playedOnce[clipKey];
+
+      document.getElementById("examSectionBadge").textContent = "Section D • 15 Minutes";
+      document.getElementById("examSectionTitle").textContent = `${clip.title} (3 MCQs)`;
+      document.getElementById("questionCounter").textContent = `Clip ${clipIdx + 1} / 4 (Qs ${clipIdx * 3 + 1}–${clipIdx * 3 + 3} of 12)`;
+
+      const questionsHtml = clip.questions.map((q) => {
+        const savedAns = state.answersD[q.id] || "";
+        const opts = q.options.map((opt, oIdx) => {
+          const letter = String.fromCharCode(65 + oIdx);
+          const isSelected = savedAns === opt;
+          return `
+            <button type="button" ${!isPlayed ? "disabled" : ""}
+              onclick="selectSectionDAnswer(${clipIdx}, ${q.id}, ${oIdx})"
+              class="text-left flex items-center gap-3 p-3 rounded-xl border text-xs sm:text-sm transition ${
+                !isPlayed
+                  ? "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed"
+                  : isSelected
+                    ? "bg-blue-50 border-blue-600 text-blue-950 font-semibold"
+                    : "bg-white border-slate-200 hover:bg-slate-50 text-slate-800"
+              }">
+              <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ${
+                isSelected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600"
+              }">${letter}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+            <div class="text-sm font-bold text-slate-900">Q${q.id}. ${q.question}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${opts}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("questionCard").innerHTML = `
+        <div class="space-y-5">
+          <div class="p-5 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <div class="text-sm font-bold text-amber-400">${clip.title}</div>
+              <p class="text-xs text-slate-300 mt-1">
+                Rule: Audio plays <strong>only once</strong> and cannot be paused or replayed. Questions unlock once playback starts.
+              </p>
+            </div>
+            <button type="button" id="secDPlayBtn" onclick="playSectionDClip(${clipIdx})"
+              ${isPlayed ? "disabled" : ""}
+              class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shrink-0 transition ${
+                isPlayed
+                  ? "bg-slate-700 text-slate-400 cursor-not-allowed"
+                  : "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow"
+              }">
+              ${isPlayed ? "Audio Played (1/1)" : "▶ Play Audio Clip Once"}
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            ${questionsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function playSectionDClip(clipIdx) {
+      const clip = SECTION_D_CLIPS[clipIdx];
+      const clipKey = `D_clip_${clip.clipId}`;
+      if (state.playedOnce[clipKey]) return;
+      state.playedOnce[clipKey] = true;
+
+      renderSectionD(clipIdx);
+      const btn = document.getElementById("secDPlayBtn");
+      if (btn) btn.textContent = "Playing Audio...";
+
+      speakTextOnce(clip.script, null, () => {
+        if (state.currentSection === "D" && state.qIndex === clipIdx) {
+          renderSectionD(clipIdx);
+        }
+      });
+    }
+
+    function selectSectionDAnswer(clipIdx, qId, optIndex) {
+      const clip = SECTION_D_CLIPS[clipIdx];
+      const q = clip && clip.questions.find(item => item.id === qId);
+      if (q && q.options[optIndex] !== undefined) {
+        state.answersD[qId] = q.options[optIndex];
+      }
+      renderSectionD(state.qIndex);
+    }
+
+    /* ==========================================================================
+       6. EXAM SUBMISSION, AUTO-GRADING & EVALUATION REPORT
+       ========================================================================== */
+    function openConfirmSubmit() {
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirmSubmit() {
+      document.getElementById("confirmModal").classList.add("hidden");
+    }
+
+    function finishExam() {
+      closeConfirmSubmit();
+      cleanupBeforeNavigation();
+      clearInterval(globalInterval);
+
+      setElementVisible("examView", false);
+      setElementVisible("headerTimers", false);
+      setElementVisible("sectionStepper", false);
+      setElementVisible("headerCodeBtn", true);
+      setElementVisible("resultsView", true);
+
+      computeAndRenderScores();
+      switchResultTab("speaking");
+    }
+
+    function resetExam() {
+      setElementVisible("resultsView", false);
+      setElementVisible("welcomeView", true);
+    }
+
+    function checkSectionCItem(q) {
+      const userRaw = (state.answersC[q.id] || "").trim();
+      if (!userRaw) return false;
+      if (q.type === "mcq") {
+        return userRaw.toLowerCase() === q.answer.toLowerCase();
+      } else {
+        const norm = userRaw.toLowerCase().replace(/\s+/g, " ");
+        const validList = [q.answer, ...(q.altAnswers || [])].map(a => a.toLowerCase());
+        return validList.includes(norm);
+      }
+    }
+
+    function computeAndRenderScores() {
+      const recACount = SECTION_A_DATA.filter(item => !!state.recordings[`A_${item.id}`]).length;
+      const recBCount = state.selectedBTopics.filter((_, i) => !!state.recordings[`B_${i + 1}`]).length;
+
+      let scoreC = 0;
+      SECTION_C_DATA.forEach(q => {
+        if (checkSectionCItem(q)) scoreC++;
+      });
+
+      let scoreD = 0;
+      SECTION_D_CLIPS.forEach(clip => {
+        clip.questions.forEach(q => {
+          if ((state.answersD[q.id] || "") === q.answer) scoreD++;
+        });
+      });
+
+      document.getElementById("resSecA").textContent = `${recACount} / 23`;
+      document.getElementById("resSecB").textContent = `${recBCount} / 3`;
+      document.getElementById("resSecC").textContent = `${scoreC} / 34`;
+      document.getElementById("resSecCPct").textContent = `${Math.round((scoreC / 34) * 100)}% Accuracy`;
+      document.getElementById("resSecD").textContent = `${scoreD} / 12`;
+      document.getElementById("resSecDPct").textContent = `${Math.round((scoreD / 12) * 100)}% Accuracy`;
+
+      const totalObjMarks = scoreC + scoreD;
+      const totalObjPct = Math.round((totalObjMarks / 46) * 100);
+      const totalSpeakingCount = recACount + recBCount;
+
+      document.getElementById("resTotalObjMarks").textContent = `${totalObjMarks} / 46`;
+      document.getElementById("resTotalObjPct").textContent = `${totalObjPct}% Overall Objective Score`;
+      document.getElementById("resBannerSecC").textContent = `${scoreC} / 34 Marks`;
+      document.getElementById("resBannerSecD").textContent = `${scoreD} / 12 Marks`;
+      document.getElementById("resBannerSpeaking").textContent = `${totalSpeakingCount} / 26 Recorded`;
+
+      renderImprovementSuggestions(recACount, recBCount, scoreC, scoreD);
+    }
+
+    function renderImprovementSuggestions(recACount, recBCount, scoreC, scoreD) {
+      const container = document.getElementById("improvementSuggestionsList");
+      const suggestions = [];
+
+      const topicRules = {
+        "Subject-Verb Agreement": {
+          missed: 0,
+          tip: "Match the verb to the true subject (ignore prepositional phrases like 'of these components' or 'along with physics'), and with 'neither...nor' / 'either...or', match the verb to the nearest subject."
+        },
+        "Tenses": {
+          missed: 0,
+          tip: "Watch for time markers: 'by the time' triggers Future Perfect ('will have completed'), 'since/for' with ongoing actions uses Present Perfect Continuous, and 'if + past perfect' pairs with 'would have + V3'."
+        },
+        "Articles": {
+          missed: 0,
+          tip: "Choose 'a' vs. 'an' based on the initial pronunciation sound rather than spelling (e.g., 'an honest' starts with a vowel sound, whereas 'a European' and 'a useful' start with a /j/ consonant sound)."
+        },
+        "Prepositions": {
+          missed: 0,
+          tip: "Memorize fixed verb/adjective-preposition collocations used in corporate English: 'proficient in', 'rests with', 'complied with', 'arrived at' (a specific point/station), and 'refrain from'."
+        },
+        "Active & Passive Voice": {
+          missed: 0,
+          tip: "Keep the original tense intact when switching voice (e.g., Simple Past 'blocked' → 'was blocked'; Present Continuous 'is being prepared' → 'is preparing'; 'Who' → 'By whom')."
+        },
+        "Sentence Correction": {
+          missed: 0,
+          tip: "Watch for correlative conjunction pairs ('Hardly... when', never 'than'), singular verbs after 'One of my [plural noun] is...', and never pair 'Despite' with 'of'."
+        }
+      };
+
+      SECTION_C_DATA.forEach(q => {
+        if (!checkSectionCItem(q)) {
+          const baseTopic = q.topic.split(" (")[0];
+          if (topicRules[baseTopic]) {
+            topicRules[baseTopic].missed++;
+          }
+        }
+      });
+
+      Object.entries(topicRules).forEach(([topicName, info]) => {
+        if (info.missed > 0) {
+          suggestions.push({
+            badge: `Section C • ${topicName} (${info.missed} missed)`,
+            badgeClass: "bg-emerald-100 text-emerald-800",
+            title: `Strengthen ${topicName}`,
+            detail: info.tip
+          });
+        }
+      });
+
+      const missedD = 12 - scoreD;
+      if (missedD > 0) {
+        suggestions.push({
+          badge: `Section D • Listening (${missedD} of 12 missed)`,
+          badgeClass: "bg-amber-100 text-amber-800",
+          title: "Improve Single-Play Active Note-Taking",
+          detail: "Because audio clips play only once without pausing, jot down key anchors while listening: exact times/durations (e.g., '2:30 PM', '60 seconds', 'four years'), percentages, exceptions, and primary causes."
+        });
+      }
+
+      const missedA = 23 - recACount;
+      if (missedA > 0) {
+        suggestions.push({
+          badge: `Section A • Speaking (${missedA} of 23 skipped)`,
+          badgeClass: "bg-blue-100 text-blue-800",
+          title: "Complete Every Read & Repeat Prompt",
+          detail: "Unrecorded prompts score zero in automated speech evaluation. Always click Start Recording, speak at a steady pace without long pauses, and click Stop & Save before advancing."
+        });
+      }
+
+      let briefBCount = 0;
+      for (let i = 1; i <= 3; i++) {
+        const rec = state.recordings[`B_${i}`];
+        if (rec && rec.durationSec < 35) briefBCount++;
+      }
+      const missedB = 3 - recBCount;
+
+      if (missedB > 0 || briefBCount > 0) {
+        suggestions.push({
+          badge: `Section B • Extempore (${missedB} skipped, ${briefBCount} under 35s)`,
+          badgeClass: "bg-indigo-100 text-indigo-800",
+          title: "Structure Full 1-Minute Extempore Responses",
+          detail: "Use the 30-second Think Timer to outline a 3-part structure: (1) Clear opening stance (10s), (2) Two supporting points with a real-world example (40s), and (3) A concise closing summary (10s) so you speak confidently for 45–60 seconds."
+        });
+      }
+
+      if (suggestions.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold">
+            Outstanding performance! You scored 46/46 on all objective questions and recorded every speaking prompt. Keep practicing under timed conditions to maintain fluency and pacing.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = suggestions.map(s => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900">${s.title}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${s.badgeClass}">${s.badge}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${s.detail}</p>
+        </div>
+      `).join("");
+    }
+
+    function switchResultTab(tabName) {
+      ["speaking", "grammar", "listening"].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          btn.className = "px-4 py-2.5 text-sm font-bold rounded-t-xl bg-white border-t border-x border-slate-200 text-blue-600";
+        } else {
+          btn.className = "px-4 py-2.5 text-sm font-semibold rounded-t-xl text-slate-600 hover:text-slate-900";
+        }
+      });
+
+      const container = document.getElementById("resultTabContent");
+
+      if (tabName === "speaking") {
+        let html = `
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Section B: Extempore Speeches (3 Prompts)</h3>
+              <p class="text-xs text-slate-500">Replay your recordings or click <strong>Evaluate with Gemini AI</strong> for Fluency, Pronunciation, Grammar &amp; Relevance feedback.</p>
+            </div>
+            <button type="button" id="evalAllSpeakingBtn" onclick="evaluateAllSpeakingWithAI()"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow transition">
+              ✨ Evaluate All Recorded Speeches with AI
+            </button>
+          </div>
+          <div class="space-y-3">
+        `;
+        state.selectedBTopics.forEach((topic, idx) => {
+          const recKey = `B_${idx + 1}`;
+          const rec = state.recordings[recKey];
+          html += `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-indigo-600">Topic #${idx + 1}</div>
+                  <div class="text-sm font-semibold text-slate-900 mt-0.5">${topic}</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  ${rec
+                    ? `${rec.url
+                        ? `<audio controls src="${rec.url}" class="h-9"></audio>`
+                        : `<span class="text-xs font-semibold text-amber-700 bg-amber-100 px-3 py-1.5 rounded-lg">Simulated Recording (${rec.durationSec}s)</span>`}
+                       <button type="button" id="aiBtn_${recKey}" onclick="evaluateSingleRecordingWithAI('${recKey}', 'Extempore Topic', ${idx})"
+                         class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                         ${rec.aiEval ? "Re-Evaluate AI" : "✨ AI Score"}
+                       </button>`
+                    : `<span class="text-xs text-slate-400">Not recorded</span>`
+                  }
+                </div>
+              </div>
+              <div id="aiEvalBox_${recKey}" class="${rec && rec.aiEval ? "" : "hidden"} p-3.5 rounded-xl bg-white border border-indigo-200 text-xs text-slate-700 leading-relaxed">
+                ${rec && rec.aiEval ? rec.aiEval : ""}
+              </div>
+            </div>
+          `;
+        });
+        html += `</div><h3 class="text-base font-bold text-slate-900 pt-4">Section A: Read &amp; Repeat Sentences (23 Prompts)</h3><div class="space-y-2.5">`;
+
+        SECTION_A_DATA.forEach((item, idx) => {
+          const recKey = `A_${item.id}`;
+          const rec = state.recordings[recKey];
+          html += `
+            <div class="p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600">Q${item.id} • ${item.mode === "read" ? "Read Aloud" : "Listen & Repeat"}</span>
+                  <p class="text-sm text-slate-800 mt-1">${item.text}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  ${rec
+                    ? `${rec.url
+                        ? `<audio controls src="${rec.url}" class="h-8"></audio>`
+                        : `<span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-lg">Simulated (${rec.durationSec}s)</span>`}
+                       <button type="button" id="aiBtn_${recKey}" onclick="evaluateSingleRecordingWithAI('${recKey}', '${item.mode === "read" ? "Read Aloud Sentence" : "Repeat Sentence"}', ${idx})"
+                         class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                         ${rec.aiEval ? "Re-Evaluate AI" : "✨ AI Score"}
+                       </button>`
+                    : `<span class="text-xs text-slate-400">Skipped</span>`
+                  }
+                </div>
+              </div>
+              <div id="aiEvalBox_${recKey}" class="${rec && rec.aiEval ? "" : "hidden"} p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 text-xs text-slate-700 leading-relaxed">
+                ${rec && rec.aiEval ? rec.aiEval : ""}
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+
+      } else if (tabName === "grammar") {
+        container.innerHTML = SECTION_C_DATA.map(q => {
+          const userAns = state.answersC[q.id] || "(No Answer)";
+          const isCorrect = checkSectionCItem(q);
+          return `
+            <div class="p-4 rounded-xl border ${isCorrect ? "border-emerald-200 bg-emerald-50/40" : "border-rose-200 bg-rose-50/40"}">
+              <div class="flex items-center justify-between text-xs font-bold mb-1">
+                <span class="text-slate-500">Q${q.id} • ${q.topic}</span>
+                <span class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">${isCorrect ? "✓ Correct" : "✗ Incorrect"}</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-900">${q.question}</p>
+              <div class="mt-2 text-xs flex flex-wrap gap-4">
+                <span>Your Answer: <strong class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">${userAns}</strong></span>
+                <span>Correct Answer: <strong class="text-emerald-800">${q.answer}</strong></span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      } else if (tabName === "listening") {
+        let html = "";
+        SECTION_D_CLIPS.forEach(clip => {
+          html += `
+            <div class="p-4 rounded-xl bg-slate-900 text-slate-200 text-xs leading-relaxed">
+              <div class="font-bold text-amber-400 mb-1">${clip.title} — Transcript</div>
+              "${clip.script}"
+            </div>
+          `;
+          clip.questions.forEach(q => {
+            const userAns = state.answersD[q.id] || "(No Answer)";
+            const isCorrect = userAns === q.answer;
+            html += `
+              <div class="p-4 rounded-xl border ${isCorrect ? "border-emerald-200 bg-emerald-50/40" : "border-rose-200 bg-rose-50/40"}">
+                <div class="flex items-center justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-500">Question ${q.id}</span>
+                  <span class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">${isCorrect ? "✓ Correct" : "✗ Incorrect"}</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-900">${q.question}</p>
+                <div class="mt-2 text-xs flex flex-wrap gap-4">
+                  <span>Your Answer: <strong class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">${userAns}</strong></span>
+                  <span>Correct Answer: <strong class="text-emerald-800">${q.answer}</strong></span>
+                </div>
+              </div>
+            `;
+          });
+        });
+        container.innerHTML = html;
+      }
+    }
+
+    /* ==========================================================================
+       7. SOURCE CODE VIEWER & DOWNLOAD HELPER (100% FREE LOCAL DEPLOYMENT)
+       ========================================================================== */
+    function getFullDocumentHtml() {
+      return "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    }
+
+    function openSourceModal() {
+      document.getElementById("sourceCodeDisplay").textContent = getFullDocumentHtml();
+      document.getElementById("sourceModal").classList.remove("hidden");
+    }
+
+    function closeSourceModal() {
+      document.getElementById("sourceModal").classList.add("hidden");
+    }
+
+    function copyFullSourceCode() {
+      const code = getFullDocumentHtml();
+      const textarea = document.createElement("textarea");
+      textarea.value = code;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+
+      const fb = document.getElementById("copyFeedback");
+      fb.textContent = "✓ Copied full HTML/CSS/JS source code to clipboard!";
+      showToast("Source code copied! Paste into index.html to run anywhere.");
+    }
+
+    function downloadHtmlFile() {
+      const blob = new Blob([getFullDocumentHtml()], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* ==========================================================================
+       8. GEMINI API INTEGRATION (QUESTION GENERATION & MULTIMODAL SPEECH SCORING)
+       ========================================================================== */
+    const GEMINI_STORAGE_KEY = "cognizant_portal_gemini_api_key";
+
+    function initGeminiSettings() {
+      try {
+        const saved = localStorage.getItem(GEMINI_STORAGE_KEY) || "";
+        const input = document.getElementById("geminiApiKeyInput");
+        const badge = document.getElementById("apiKeyBadge");
+        if (input && saved) {
+          input.value = saved;
+          if (badge) {
+            badge.textContent = "Custom Key Saved";
+            badge.className = "px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold";
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveGeminiApiKey() {
+      const val = (document.getElementById("geminiApiKeyInput").value || "").trim();
+      try {
+        localStorage.setItem(GEMINI_STORAGE_KEY, val);
+      } catch (e) {}
+      const badge = document.getElementById("apiKeyBadge");
+      if (val) {
+        badge.textContent = "Custom Key Saved";
+        badge.className = "px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold";
+        showToast("Gemini API key saved locally in your browser.");
+      } else {
+        badge.textContent = "Built-in Preview Mode";
+        badge.className = "px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]";
+      }
+    }
+
+    function clearGeminiApiKey() {
+      document.getElementById("geminiApiKeyInput").value = "";
+      try {
+        localStorage.removeItem(GEMINI_STORAGE_KEY);
+      } catch (e) {}
+      const badge = document.getElementById("apiKeyBadge");
+      badge.textContent = "Built-in Preview Mode";
+      badge.className = "px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]";
+      showToast("Custom API key cleared.");
+    }
+
+    function getActiveGeminiKey() {
+      try {
+        const inputVal = (document.getElementById("geminiApiKeyInput")?.value || "").trim();
+        if (inputVal) return inputVal;
+        return (localStorage.getItem(GEMINI_STORAGE_KEY) || "").trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    async function callGeminiWithBackoff(parts, jsonSchema = null) {
+      const userKey = getActiveGeminiKey();
+      const model = userKey ? "gemini-2.5-flash" : "gemini-3-flash-preview";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${userKey}`;
+
+      const payload = {
+        contents: [{ role: "user", parts }]
+      };
+
+      if (jsonSchema) {
+        payload.generationConfig = {
+          responseMimeType: "application/json",
+          responseSchema: jsonSchema
+        };
+      }
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("Empty response from Gemini.");
+          return text;
+        }
+
+        if (res.status === 429 || res.status >= 500) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+            continue;
+          }
+        }
+
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || `HTTP ${res.status} — Please check your Gemini API key if running offline.`);
+      }
+    }
+
+    async function generateFreshAIMockSet() {
+      const btn = document.getElementById("generateFreshSetBtn");
+      const spinner = document.getElementById("genBtnSpinner");
+      const btnText = document.getElementById("genBtnText");
+
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
+      btnText.textContent = "Generating 72 Fresh Questions...";
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          sectionA_read: {
+            type: "ARRAY",
+            items: { type: "STRING" }
+          },
+          sectionA_repeat: {
+            type: "ARRAY",
+            items: { type: "STRING" }
+          },
+          sectionB_topics: {
+            type: "ARRAY",
+            items: { type: "STRING" }
+          },
+          sectionC_questions: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                id: { type: "INTEGER" },
+                topic: { type: "STRING" },
+                type: { type: "STRING" },
+                question: { type: "STRING" },
+                options: { type: "ARRAY", items: { type: "STRING" } },
+                answer: { type: "STRING" }
+              },
+              required: ["id", "topic", "type", "question", "options", "answer"]
+            }
+          },
+          sectionD_clips: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                clipId: { type: "INTEGER" },
+                title: { type: "STRING" },
+                script: { type: "STRING" },
+                questions: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      id: { type: "INTEGER" },
+                      question: { type: "STRING" },
+                      options: { type: "ARRAY", items: { type: "STRING" } },
+                      answer: { type: "STRING" }
+                    },
+                    required: ["id", "question", "options", "answer"]
+                  }
+                }
+              },
+              required: ["clipId", "title", "script", "questions"]
+            }
+          }
+        },
+        required: ["sectionA_read", "sectionA_repeat", "sectionB_topics", "sectionC_questions", "sectionD_clips"]
+      };
+
+      const prompt = `Generate a brand-new, corporate-level Cognizant Communication Assessment mock test (72 questions total) strictly matching this structure:
+1. sectionA_read: Exactly 10 formal corporate/technology sentences for reading aloud (12-18 words each).
+2. sectionA_repeat: Exactly 13 crisp spoken workplace sentences for listen-and-repeat (9-14 words each).
+3. sectionB_topics: Exactly 6 engaging 1-minute extempore speaking topics (opinion, workplace, technology, daily life).
+4. sectionC_questions: Exactly 34 grammar questions numbered id 1 to 34:
+   - ids 1-8: topic "Subject-Verb Agreement (MCQ)", type "mcq", 4 options, exact matching answer.
+   - ids 9-16: topic "Tenses (Type the Verb Form)", type "text", sentence with _____ (root_verb), empty options [], exact conjugated verb answer.
+   - ids 17-22: topic "Articles (MCQ)", type "mcq", 4 options ("a", "an", "the", "no article" or combinations), exact matching answer.
+   - ids 23-28: topic "Prepositions (MCQ)", type "mcq", 4 options, exact matching answer.
+   - ids 29-31: topic "Active & Passive Voice (MCQ)", type "mcq", 4 options, exact matching answer.
+   - ids 32-34: topic "Sentence Correction (MCQ)", type "mcq", 4 options, exact matching answer.
+5. sectionD_clips: Exactly 4 short workplace/announcement audio scripts (45-65 words each) with 3 MCQs each (12 questions total, numbered id 1 to 12 across the 4 clips, 4 options per MCQ, exact matching answer).`;
+
+      try {
+        const rawJson = await callGeminiWithBackoff([{ text: prompt }], schema);
+        const parsed = JSON.parse(rawJson);
+
+        if (
+          parsed.sectionA_read?.length >= 10 &&
+          parsed.sectionA_repeat?.length >= 13 &&
+          parsed.sectionB_topics?.length >= 3 &&
+          parsed.sectionC_questions?.length >= 34 &&
+          parsed.sectionD_clips?.length >= 4
+        ) {
+          SECTION_A_DATA = [
+            ...parsed.sectionA_read.slice(0, 10).map((text, i) => ({ id: i + 1, mode: "read", text })),
+            ...parsed.sectionA_repeat.slice(0, 13).map((text, i) => ({ id: i + 11, mode: "repeat", text }))
+          ];
+          SECTION_B_POOL = parsed.sectionB_topics;
+          SECTION_C_DATA = parsed.sectionC_questions.slice(0, 34).map((q, i) => ({
+            ...q,
+            id: i + 1,
+            type: i >= 8 && i <= 15 ? "text" : "mcq"
+          }));
+          let qCounter = 1;
+          SECTION_D_CLIPS = parsed.sectionD_clips.slice(0, 4).map((clip, cIdx) => ({
+            clipId: cIdx + 1,
+            title: clip.title || `Audio Clip ${cIdx + 1}`,
+            script: clip.script,
+            questions: clip.questions.slice(0, 3).map(q => ({
+              ...q,
+              id: qCounter++
+            }))
+          }));
+
+          document.getElementById("aiDatasetStatus").innerHTML =
+            `Active Question Bank: <strong class="text-indigo-700">✨ Fresh AI-Generated Mock Set (72 Questions)</strong> — Ready to start!`;
+          document.getElementById("resetDefaultBankBtn").classList.remove("hidden");
+          showToast("Fresh 72-question AI mock test generated!");
+        } else {
+          throw new Error("Incomplete question set returned.");
+        }
+      } catch (err) {
+        showToast(`AI Generation Error: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add("hidden");
+        btnText.textContent = "✨ Generate Fresh AI Mock Set (72 Qs)";
+      }
+    }
+
+    function resetToDefaultQuestionBank() {
+      SECTION_A_DATA = JSON.parse(JSON.stringify(DEFAULT_SECTION_A_DATA));
+      SECTION_B_POOL = [...DEFAULT_SECTION_B_POOL];
+      SECTION_C_DATA = JSON.parse(JSON.stringify(DEFAULT_SECTION_C_DATA));
+      SECTION_D_CLIPS = JSON.parse(JSON.stringify(DEFAULT_SECTION_D_CLIPS));
+      document.getElementById("aiDatasetStatus").innerHTML =
+        `Active Question Bank: <strong>Standard Cognizant Set (72 Questions)</strong>. Generate unlimited fresh tests anytime.`;
+      document.getElementById("resetDefaultBankBtn").classList.add("hidden");
+      showToast("Restored default 72-question bank.");
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64 = (reader.result || "").split(",")[1];
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function evaluateSingleRecordingWithAI(recKey, taskType, idx) {
+      const rec = state.recordings[recKey];
+      if (!rec) return;
+
+      const btn = document.getElementById(`aiBtn_${recKey}`);
+      const box = document.getElementById(`aiEvalBox_${recKey}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Analyzing...";
+      }
+
+      const promptText =
+        taskType === "Extempore Topic"
+          ? `Topic: "${state.selectedBTopics[idx]}"`
+          : `Target Sentence: "${SECTION_A_DATA[idx]?.text || ""}"`;
+
+      try {
+        let parts = [];
+        if (rec.blob && !rec.simulated) {
+          const base64Audio = await blobToBase64(rec.blob);
+          parts = [
+            {
+              text: `You are an automated Cognizant Communication Assessment evaluator. Evaluate the candidate's spoken audio for this ${taskType} (${promptText}). Provide a concise HTML-free summary with scores out of 10 for: Fluency, Pronunciation, Grammar/Accuracy, and Relevance, followed by 2 concrete, actionable tips on what to improve.`
+            },
+            {
+              inlineData: {
+                mimeType: rec.mimeType || "audio/webm",
+                data: base64Audio
+              }
+            }
+          ];
+        } else {
+          parts = [
+            {
+              text: `The candidate completed a simulated ${rec.durationSec}-second recording (microphone was restricted by browser sandbox) for this ${taskType} (${promptText}). Provide a brief coaching checklist for delivering a 10/10 spoken response on this exact prompt (pacing, stress words, structure, and common pitfalls to avoid).`
+            }
+          ];
+        }
+
+        const feedback = await callGeminiWithBackoff(parts);
+        const formattedHtml = feedback
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\n/g, "<br/>");
+
+        rec.aiEval = `<div class="font-bold text-indigo-800 mb-1">✨ Gemini Speech Evaluation:</div>${formattedHtml}`;
+        if (box) {
+          box.innerHTML = rec.aiEval;
+          box.classList.remove("hidden");
+        }
+      } catch (err) {
+        if (box) {
+          box.innerHTML = `<span class="text-rose-700 font-semibold">AI Evaluation failed: ${err.message}</span>`;
+          box.classList.remove("hidden");
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Re-Evaluate AI";
+        }
+      }
+    }
+
+    async function evaluateAllSpeakingWithAI() {
+      const keys = Object.keys(state.recordings);
+      if (keys.length === 0) {
+        showToast("No recorded speeches found to evaluate.");
+        return;
+      }
+      const masterBtn = document.getElementById("evalAllSpeakingBtn");
+      if (masterBtn) {
+        masterBtn.disabled = true;
+        masterBtn.textContent = "Evaluating Recordings...";
+      }
+
+      for (const key of keys) {
+        if (key.startsWith("B_")) {
+          const idx = parseInt(key.split("_")[1], 10) - 1;
+          await evaluateSingleRecordingWithAI(key, "Extempore Topic", idx);
+        } else if (key.startsWith("A_")) {
+          const qId = parseInt(key.split("_")[1], 10);
+          const idx = SECTION_A_DATA.findIndex(item => item.id === qId);
+          if (idx !== -1) {
+            const modeLabel = SECTION_A_DATA[idx].mode === "read" ? "Read Aloud Sentence" : "Repeat Sentence";
+            await evaluateSingleRecordingWithAI(key, modeLabel, idx);
+          }
+        }
+      }
+
+      if (masterBtn) {
+        masterBtn.disabled = false;
+        masterBtn.textContent = "✨ Re-Evaluate All Recorded Speeches";
+      }
+      showToast("Gemini AI evaluation completed for all recorded responses!");
+    }
+
+    window.addEventListener("DOMContentLoaded", initGeminiSettings);
+  </script>
+</body>
+</html>

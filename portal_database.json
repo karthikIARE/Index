@@ -21,16 +21,9 @@
   ],
   "attempts": [],
   "customQuestions": {
-    "secA_read": [],
-    "secA_repeat": [],
-    "secB": [],
-    "secC": {
-      "sva": [],
-      "tenses": [],
-      "articles": [],
-      "prepositions": [],
-      "voice": [],
-      "correction": []
-    }
+    "sec1_read": [],
+    "sec2_repeat": [],
+    "sec3_jam": [],
+    "sec4_grammar": []
   }
 }

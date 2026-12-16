@@ -14,12 +14,17 @@ app.use(express.static(__dirname));
 
 const DEFAULT_DB = {
   allowedMembers: [
-    { rollId: '21951A0501', name: 'Karthik Kondoju', passcode: 'CTS101', active: true },
-    { rollId: '21951A0502', name: 'Ananya Sharma', passcode: 'CTS102', active: true },
-    { rollId: '21951A0503', name: 'Rahul Verma', passcode: 'CTS103', active: true }
+    { rollId: '23951A0206', name: 'K Karthik', passcode: '206', active: true },
+    { rollId: '23951A0221', name: 'Sai teja', passcode: '221', active: true },
+    { rollId: '23951A0225', name: 'Tapasi Maity', passcode: '225', active: true }
   ],
   attempts: [],
-  customQuestions: []
+  customQuestions: {
+    sec1_read: [],
+    sec2_repeat: [],
+    sec3_jam: [],
+    sec4_grammar: []
+  }
 };
 
 function readDB() {
@@ -30,10 +35,17 @@ function readDB() {
     }
     const raw = fs.readFileSync(DB_FILE, 'utf8');
     const parsed = JSON.parse(raw);
+    const cq = parsed.customQuestions && typeof parsed.customQuestions === 'object' ? parsed.customQuestions : {};
+
     return {
       allowedMembers: Array.isArray(parsed.allowedMembers) ? parsed.allowedMembers : DEFAULT_DB.allowedMembers,
       attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
-      customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : []
+      customQuestions: {
+        sec1_read: Array.isArray(cq.sec1_read) ? cq.sec1_read : [],
+        sec2_repeat: Array.isArray(cq.sec2_repeat) ? cq.sec2_repeat : [],
+        sec3_jam: Array.isArray(cq.sec3_jam) ? cq.sec3_jam : [],
+        sec4_grammar: Array.isArray(cq.sec4_grammar) ? cq.sec4_grammar : []
+      }
     };
   } catch (err) {
     console.error('Database read error:', err);
@@ -54,35 +66,43 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, status: 'online', timestamp: new Date().toISOString() });
 });
 
-// Member Login Verification (Supports both route conventions)
+// Candidate Login Verification
 app.post(['/api/login', '/api/auth/member'], (req, res) => {
   const { rollId, passcode } = req.body || {};
   if (!rollId || !passcode) {
     return res.status(400).json({ ok: false, success: false, error: 'Roll ID and Access Passcode are required.' });
   }
+
   const db = readDB();
   const member = db.allowedMembers.find(
-    m => m.rollId.trim().toUpperCase() === String(rollId).trim().toUpperCase() &&
-         m.passcode.trim() === String(passcode).trim() &&
-         m.active !== false
+    m =>
+      String(m.rollId || '').trim().toUpperCase() === String(rollId).trim().toUpperCase() &&
+      String(m.passcode || '').trim() === String(passcode).trim() &&
+      m.active !== false
   );
+
   if (!member) {
     return res.status(401).json({ ok: false, success: false, error: 'Access Denied: Invalid Roll ID or Passcode.' });
   }
-  const session = { role: 'member', rollId: member.rollId, name: member.name };
+
+  const session = {
+    role: 'candidate',
+    rollId: member.rollId.toUpperCase(),
+    name: member.name
+  };
   res.json({ ok: true, success: true, user: session, session });
 });
 
-// Admin Master PIN Verification (Supports both route conventions)
+// Admin Master PIN Verification
 app.post(['/api/admin/verify', '/api/auth/admin'], (req, res) => {
   const { pin } = req.body || {};
   if (String(pin || '').trim().toUpperCase() === ADMIN_PIN) {
     return res.json({ ok: true, success: true });
   }
-  res.status(401).json({ ok: false, success: false, error: 'Invalid Admin Master PIN.' });
+  res.status(401).json({ ok: false, success: false, error: 'Access Denied: Invalid Admin Master PIN.' });
 });
 
-// Portal Bootstrap Data
+// Combined Portal Bootstrap Endpoint
 app.get('/api/portal-data', (req, res) => {
   const db = readDB();
   res.json({
@@ -93,10 +113,10 @@ app.get('/api/portal-data', (req, res) => {
   });
 });
 
-// Get Whitelist Members
+// Whitelist Member Endpoints
 app.get('/api/members', (req, res) => {
   const db = readDB();
-  res.json({ ok: true, members: db.allowedMembers });
+  res.json({ ok: true, members: db.allowedMembers, allowedMembers: db.allowedMembers });
 });
 
 app.post('/api/admin/members', (req, res) => {
@@ -105,10 +125,9 @@ app.post('/api/admin/members', (req, res) => {
     return res.status(401).json({ ok: false, error: 'Unauthorized' });
   }
   const db = readDB();
-  res.json({ ok: true, allowedMembers: db.allowedMembers });
+  res.json({ ok: true, members: db.allowedMembers, allowedMembers: db.allowedMembers });
 });
 
-// Add or Update Member
 app.post(['/api/members', '/api/admin/members/add'], (req, res) => {
   const { pin, name, rollId, passcode } = req.body || {};
   if (pin !== undefined && String(pin).trim().toUpperCase() !== ADMIN_PIN) {
@@ -117,6 +136,7 @@ app.post(['/api/members', '/api/admin/members/add'], (req, res) => {
   if (!name || !rollId || !passcode) {
     return res.status(400).json({ ok: false, error: 'Name, Roll ID, and Passcode are required.' });
   }
+
   const db = readDB();
   const normalizedId = String(rollId).trim().toUpperCase();
   const memberObj = {
@@ -125,19 +145,22 @@ app.post(['/api/members', '/api/admin/members/add'], (req, res) => {
     passcode: String(passcode).trim(),
     active: true
   };
-  const idx = db.allowedMembers.findIndex(m => m.rollId.toUpperCase() === normalizedId);
-  if (idx >= 0) db.allowedMembers[idx] = memberObj;
-  else db.allowedMembers.unshift(memberObj);
+
+  const idx = db.allowedMembers.findIndex(m => String(m.rollId || '').toUpperCase() === normalizedId);
+  if (idx >= 0) {
+    db.allowedMembers[idx] = memberObj;
+  } else {
+    db.allowedMembers.push(memberObj);
+  }
 
   writeDB(db);
   res.json({ ok: true, members: db.allowedMembers, allowedMembers: db.allowedMembers });
 });
 
-// Remove Member
 app.delete('/api/members/:rollId', (req, res) => {
   const rollId = String(req.params.rollId || '').trim().toUpperCase();
   const db = readDB();
-  db.allowedMembers = db.allowedMembers.filter(m => m.rollId.toUpperCase() !== rollId);
+  db.allowedMembers = db.allowedMembers.filter(m => String(m.rollId || '').toUpperCase() !== rollId);
   writeDB(db);
   res.json({ ok: true, members: db.allowedMembers, allowedMembers: db.allowedMembers });
 });
@@ -149,23 +172,24 @@ app.post('/api/admin/members/remove', (req, res) => {
   }
   const db = readDB();
   db.allowedMembers = db.allowedMembers.filter(
-    m => m.rollId.toUpperCase() !== String(rollId || '').trim().toUpperCase()
+    m => String(m.rollId || '').toUpperCase() !== String(rollId || '').trim().toUpperCase()
   );
   writeDB(db);
-  res.json({ ok: true, allowedMembers: db.allowedMembers });
+  res.json({ ok: true, members: db.allowedMembers, allowedMembers: db.allowedMembers });
 });
 
-// Attempts / Leaderboard
+// Assessment Attempts & Leaderboard Endpoints
 app.get('/api/attempts', (req, res) => {
   const db = readDB();
   res.json({ ok: true, attempts: db.attempts });
 });
 
 app.post('/api/attempts', (req, res) => {
-  const attempt = req.body;
-  if (!attempt || !attempt.candidate) {
-    return res.status(400).json({ ok: false, error: 'Invalid attempt record.' });
+  const attempt = req.body || {};
+  if (!attempt.candidate) {
+    return res.status(400).json({ ok: false, error: 'Invalid attempt payload.' });
   }
+
   const db = readDB();
   db.attempts.unshift({
     ...attempt,
@@ -176,28 +200,47 @@ app.post('/api/attempts', (req, res) => {
   res.json({ ok: true, attempts: db.attempts });
 });
 
-// Custom Questions
+// Custom Questions Endpoints (Aligned with sec1_read, sec2_repeat, sec3_jam, sec4_grammar)
 app.get('/api/questions/custom', (req, res) => {
   const db = readDB();
   res.json({ ok: true, customQuestions: db.customQuestions });
 });
 
 app.post(['/api/questions/custom', '/api/admin/questions'], (req, res) => {
-  const payload = req.body || {};
-  if (payload.pin !== undefined && String(payload.pin).trim().toUpperCase() !== ADMIN_PIN) {
+  const { pin, sec, subCat, prompt, options, answer } = req.body || {};
+  if (pin !== undefined && String(pin).trim().toUpperCase() !== ADMIN_PIN) {
     return res.status(401).json({ ok: false, error: 'Unauthorized' });
   }
-  const db = readDB();
-  const record = payload.item ? { ...payload.item, sec: payload.section } : payload;
-  if (!record.prompt) {
+  if (!prompt || !String(prompt).trim()) {
     return res.status(400).json({ ok: false, error: 'Question prompt is required.' });
   }
-  db.customQuestions.unshift(record);
+
+  const db = readDB();
+  const cleanPrompt = String(prompt).trim();
+
+  if (sec === 'sec1_read') {
+    db.customQuestions.sec1_read.unshift(cleanPrompt);
+  } else if (sec === 'sec2_repeat') {
+    db.customQuestions.sec2_repeat.unshift(cleanPrompt);
+  } else if (sec === 'sec3_jam') {
+    db.customQuestions.sec3_jam.unshift(cleanPrompt);
+  } else if (sec === 'sec4_grammar') {
+    db.customQuestions.sec4_grammar.unshift({
+      id: `custom_gram_${Date.now()}`,
+      category: subCat || 'English Grammar',
+      question: cleanPrompt,
+      options: Array.isArray(options) ? options : [],
+      answer: String(answer || '').trim()
+    });
+  } else {
+    return res.status(400).json({ ok: false, error: 'Invalid section identifier.' });
+  }
+
   writeDB(db);
   res.json({ ok: true, customQuestions: db.customQuestions });
 });
 
-// SPA / Front-end Fallback (Compatible with Express v4 & v5)
+// SPA / Front-End Fallback
 app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
@@ -205,6 +248,5 @@ app.use((req, res) => {
 app.listen(PORT, () => {
   console.log('=========================================================');
   console.log(`Cognizant Communication Assessment Server Running on ${PORT}`);
-  console.log(`Default Admin PIN: ${ADMIN_PIN}`);
   console.log('=========================================================');
 });

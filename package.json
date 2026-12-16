@@ -1,7 +1,7 @@
 {
   "name": "cognizant-communication-portal",
   "version": "1.0.0",
-  "description": "Full-stack online mock assessment portal for Cognizant Communication Assessment",
+  "description": "Full-stack online mock assessment portal for Cognizant Communication Assessment (72 Questions / 72 Marks)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
